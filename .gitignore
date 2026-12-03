@@ -52,3 +52,7 @@ _work/
 
 # Local handoff notes (never committed)
 HANDOFF.md
+
+# Local scratch (never committed)
+_tmp/
+.serena/

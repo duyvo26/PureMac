@@ -12,12 +12,15 @@ final class AppLanguagePreferencesTests: XCTestCase {
         XCTAssertEqual(AppLanguage.persian.displayName, "Persian")
         XCTAssertEqual(AppLanguage.russian.rawValue, "ru")
         XCTAssertEqual(AppLanguage.ukrainian.rawValue, "uk")
+        XCTAssertEqual(AppLanguage.vietnamese.rawValue, "vi")
+        XCTAssertEqual(AppLanguage.vietnamese.displayName, "Vietnamese")
         XCTAssertTrue(AppLanguage.allCases.contains(.german))
         XCTAssertTrue(AppLanguage.allCases.contains(.greek))
         XCTAssertTrue(AppLanguage.allCases.contains(.italian))
         XCTAssertTrue(AppLanguage.allCases.contains(.persian))
         XCTAssertTrue(AppLanguage.allCases.contains(.russian))
         XCTAssertTrue(AppLanguage.allCases.contains(.ukrainian))
+        XCTAssertTrue(AppLanguage.allCases.contains(.vietnamese))
     }
 
     func testApplyCustomLanguageSetsAppleLanguagesAndPreservesLocale() {
@@ -52,6 +55,9 @@ final class AppLanguagePreferencesTests: XCTestCase {
 
         AppLanguagePreferences.apply(.ukrainian, defaults: defaults)
         XCTAssertEqual(defaults.array(forKey: "AppleLanguages") as? [String], ["uk"])
+
+        AppLanguagePreferences.apply(.vietnamese, defaults: defaults)
+        XCTAssertEqual(defaults.array(forKey: "AppleLanguages") as? [String], ["vi"])
     }
 
     func testApplySystemLanguageRemovesAppleLanguagesAndPreservesLocale() {
